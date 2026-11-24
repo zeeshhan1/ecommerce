@@ -4,9 +4,10 @@ import FilterSidebar from "./FilterSidebar.jsx";
 import ShopToolBar from "./ShopToolBar.jsx";
 import ProductListing from "./ProductListing.jsx";
 import sidebarData from "../../data/sidebar.js";
-import products from "../../data/products.js";
 import { useState } from "react";
 import Pagination from "../../Components/UI/Pagination.jsx";
+import { useProducts } from "../../hooks/useProduct.js";
+import API_CATEGORY_MAP from "../../data/apiCategoryMap.js";
 
 function ShopRoute() {
   const { categorySlug } = useParams();
@@ -16,14 +17,21 @@ function ShopRoute() {
 
 function Shop() {
   const { categorySlug } = useParams();
-
   const data = sidebarData[categorySlug];
-  const productData = products.filter(
-    (product) => product.category.toLowerCase() === categorySlug,
+  const { data: products = [], isLoading, isError, error } = useProducts();
+  const [sortBy, setSortBy] = useState("featured");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  if (isLoading) return <p>Loading products....</p>;
+  if (isError) return <p>{error.message}</p>;
+
+  const apiCategories = API_CATEGORY_MAP[categorySlug] || [];
+
+  const productData = products.filter((product) =>
+    apiCategories.includes(product.category),
   );
 
   // sorting logic
-  const [sortBy, setSortBy] = useState("featured");
   const sortProducts = (products, sortBy) => {
     switch (sortBy) {
       case "featured":
@@ -40,21 +48,23 @@ function Shop() {
         return products;
     }
   };
+
+  const sortedProducts = sortProducts(productData, sortBy);
+
   const handleSortChange = (value) => {
     setSortBy(value);
     setCurrentPage(1);
   };
-  const sortedProducts = sortProducts(productData, sortBy);
 
   // pagination logic
-  const productsPerPage = 2;
-  const [currentPage, setCurrentPage] = useState(1);
+  const productsPerPage = 8;
   const totalPages = Math.ceil(sortedProducts.length / productsPerPage);
 
   const startIndex = (currentPage - 1) * productsPerPage;
   const endIndex = startIndex + productsPerPage;
 
   const currentProducts = sortedProducts.slice(startIndex, endIndex);
+  console.log("First product:", currentProducts[0]);
   return (
     <>
       <ShopToolBar sortBy={sortBy} setSortBy={handleSortChange} />

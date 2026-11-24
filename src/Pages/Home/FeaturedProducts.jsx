@@ -1,19 +1,16 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import styles from "./FeaturedProducts.module.css";
-import { products } from "../../data/products.js";
+import { useProducts } from "../../hooks/useProduct.js";
 
 function FeaturedProducts() {
   const [addedItems, setAddedItems] = useState({});
   const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
   const carouselRef = useRef(null);
+  const { data: products, isLoading, isError } = useProducts();
 
-  // Filter only products marked featured
-  const featuredProducts = products.filter((product) => product.featured);
-
-  // Update navigation arrow enabled/disabled states based on scroll position
   const updateScrollState = useCallback(() => {
     const el = carouselRef.current;
     if (!el) return;
@@ -35,7 +32,16 @@ function FeaturedProducts() {
       el.removeEventListener("scroll", updateScrollState);
       window.removeEventListener("resize", updateScrollState);
     };
-  }, [updateScrollState]);
+  }, [updateScrollState, products]);
+
+  const featuredProducts = (products ?? []).slice(0, 8);
+
+  if (isLoading) return <p>Loading products...</p>;
+  if (isError) return <p>Failed to load products.</p>;
+
+  if (featuredProducts.length === 0) {
+    return <p>No featured products available.</p>;
+  }
 
   const scrollPrev = () => {
     const el = carouselRef.current;
@@ -66,7 +72,11 @@ function FeaturedProducts() {
       id="featured"
       aria-labelledby="featured-heading"
     >
-      <div id="bestsellers" className={styles.anchorOffset} aria-hidden="true" />
+      <div
+        id="bestsellers"
+        className={styles.anchorOffset}
+        aria-hidden="true"
+      />
 
       {/* Section Header */}
       <div className={styles.sectionHeader}>
@@ -167,6 +177,8 @@ function FeaturedProducts() {
       >
         {featuredProducts.map((product) => {
           const isAdded = !!addedItems[product.id];
+          const rating = product.rating ?? 0;
+          const reviewCount = product.reviews?.length ?? 0;
 
           return (
             <article className={styles.productCard} key={product.id}>
@@ -174,8 +186,8 @@ function FeaturedProducts() {
               <div className={styles.imageWrapper}>
                 <img
                   className={styles.productImage}
-                  src={product.image}
-                  alt={product.name}  
+                  src={product.thumbnail}
+                  alt={product.title}
                   loading="lazy"
                 />
               </div>
@@ -184,40 +196,41 @@ function FeaturedProducts() {
               <div className={styles.productInfo}>
                 <p className={styles.productCategory}>{product.category}</p>
 
-                <h3 className={styles.productTitle} title={product.name}>
-                  {product.name}
+                <h3 className={styles.productTitle} title={product.title}>
+                  {product.title}
                 </h3>
 
                 {/* Rating Row: rating value → 6 star icons → review count */}
                 <div
                   className={styles.ratingRow}
-                  aria-label={`Rated ${product.rating ? product.rating.toFixed(1) : "4.8"
-                    } out of 5 stars from ${product.reviewsCount || 120} reviews`}
+                  aria-label={`Rated ${rating.toFixed(1)} out of 5 stars from ${reviewCount} reviews`}
                 >
                   <span className={styles.ratingValue}>
-                    {product.rating ? product.rating.toFixed(1) : "4.8"}
+                    {rating.toFixed(1)}
                   </span>
                   <div className={styles.starIcons} aria-hidden="true">
-                    {Array.from({ length: 6 }).map((_, index) => (
-                      <svg
-                        key={index}
-                        className={styles.starIcon}
-                        width="13"
-                        height="13"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                      </svg>
-                    ))}
+                    {Array.from({ length: 5 }).map((_, index) => {
+                      const filled = index < Math.round(rating);
+
+                      return (
+                        <svg
+                          key={index}
+                          className={styles.starIcon}
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill={filled ? "currentColor" : "none"}
+                          stroke="currentColor"
+                          strokeWidth="1.75"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                        </svg>
+                      );
+                    })}
                   </div>
-                  <span className={styles.reviewCount}>
-                    ({product.reviewsCount || 120})
-                  </span>
+                  <span className={styles.reviewCount}>({reviewCount})</span>
                 </div>
 
                 <div className={styles.productFooter}>
@@ -227,10 +240,11 @@ function FeaturedProducts() {
 
                   <button
                     type="button"
-                    className={`${styles.addToCartButton} ${isAdded ? styles.addedActive : ""
-                      }`}
+                    className={`${styles.addToCartButton} ${
+                      isAdded ? styles.addedActive : ""
+                    }`}
                     onClick={() => handleAddToCart(product.id)}
-                    aria-label={`Add ${product.name} to cart`}
+                    aria-label={`Add ${product.title} to cart`}
                   >
                     <svg
                       width="16"
@@ -260,4 +274,3 @@ function FeaturedProducts() {
 }
 
 export default FeaturedProducts;
-
