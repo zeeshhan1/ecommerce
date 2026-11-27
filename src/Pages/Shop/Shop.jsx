@@ -22,9 +22,6 @@ function Shop() {
   const [sortBy, setSortBy] = useState("featured");
   const [currentPage, setCurrentPage] = useState(1);
 
-  if (isLoading) return <p>Loading products....</p>;
-  if (isError) return <p>{error.message}</p>;
-
   const apiCategories = API_CATEGORY_MAP[categorySlug] || [];
 
   const productData = products.filter((product) =>
@@ -66,18 +63,33 @@ function Shop() {
   const currentProducts = sortedProducts.slice(startIndex, endIndex);
   console.log("First product:", currentProducts[0]);
   return (
-    <>
+    <div className={styles.ShopPage}>
       <ShopToolBar sortBy={sortBy} setSortBy={handleSortChange} />
+
       <div className={styles.shopContent}>
         <FilterSidebar data={data} />
-        <ProductListing currentProducts={currentProducts} />
+
+        <div className={styles.ProductArea}>
+          <h3>Results</h3>
+          <p>
+            Check each product page for other buying options. Price and other
+            details may vary based on product size and color.
+          </p>
+          <ProductListing
+            currentProducts={currentProducts}
+            isLoading={isLoading}
+            isError={isError}
+            error={error}
+          />
+        </div>
       </div>
+
       <Pagination
         currentPage={currentPage}
         totalPages={totalPages}
         onPageChange={setCurrentPage}
       />
-    </>
+    </div>
   );
 }
 

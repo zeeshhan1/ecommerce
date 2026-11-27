@@ -1,22 +1,15 @@
 import styles from "./ProductListing.module.css";
 import ProductCard from "./ProductCard";
 
-function ProductListing({ currentProducts }) {
+function ProductListing({ currentProducts, isLoading, isError, error }) {
+  if (isLoading) return <p>Loading products....</p>;
+  if (isError) return <p>{error.message}</p>;
   return (
     <div className={styles.ProductListing}>
-      <div className={styles.mainHeader}>
-        <h3>Results</h3>
-        <p>
-          Check each product page for other buying options. Price and other
-          details may vary based on product size and color.
-        </p>
-      </div>
-      <div className={styles.ProductListingMain}>
-        <div className={styles.productGrid}>
-          {currentProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+      <div className={styles.productGrid}>
+        {currentProducts.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
       </div>
     </div>
   );
