@@ -18,9 +18,10 @@ function ProductCard({ product }) {
         )}
 
         <h3 className={styles.productName}>{product.title}</h3>
-
+        <p className={styles.productDescription}>{product.description}</p>
         {product.rating && (
           <p className={styles.productRating}>
+            <span>{product.rating}</span>{" "}
             {"★".repeat(Math.round(product.rating))} (
             {product.reviews?.length || 0} reviews)
           </p>
@@ -34,6 +35,7 @@ function ProductCard({ product }) {
               {product.discountPercentage.toFixed(1)}% off
             </span>
           )}
+          <p>{product.availabilityStatus}</p>
         </div>
 
         <button className={styles.addToCartButton}>Add to Cart</button>
