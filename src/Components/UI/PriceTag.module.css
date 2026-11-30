@@ -1,0 +1,24 @@
+.priceTag {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.originalPrice {
+  font-size: 14px;
+  color: #888888;
+  text-decoration: line-through;
+}
+
+.discount {
+  font-size: 13px;
+  font-weight: 600;
+  color: #16803c;
+}

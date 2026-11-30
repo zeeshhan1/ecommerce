@@ -1,13 +1,13 @@
 import styles from "./ShopToolBar.module.css";
 import { useParams } from "react-router-dom";
 function ShopToolBar({ sortBy, setSortBy }) {
-  const { slug } = useParams();
+  const { categorySlug } = useParams();
   return (
     <div className={styles.toolBar}>
       <p className={styles.ResultsToolBar}>
         1-16 of over 100,000 results for{" "}
         <span className={styles.ToolBarCat}>
-          {slug ? `"${slug}"` : "All Categories"}
+          {categorySlug ? `"${categorySlug}"` : "All Categories"}
         </span>
       </p>
 

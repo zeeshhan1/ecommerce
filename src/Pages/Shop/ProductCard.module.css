@@ -44,15 +44,21 @@
 }
 .productDescription {
   width: 100%;
-  max-width: 650px;
+  max-width: 520px;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
   overflow: hidden;
-  text-overflow: ellipsis;
+  color: #666666;
 }
-
+.ratingStars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
 .productRating {
+  display: flex;
+  gap: 3px;
   font-size: 13px;
   color: #666666;
 }
