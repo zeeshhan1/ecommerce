@@ -16,7 +16,7 @@ const API_CATEGORY_MAP = {
 
   "home-kitchen": ["furniture", "home-decoration", "kitchen-accessories"],
 
-  "sports-fitness": ["sports-accessories"],
+  "sports-fitness": [],
 
   "beauty-personal-care": ["beauty", "fragrances", "skin-care"],
 

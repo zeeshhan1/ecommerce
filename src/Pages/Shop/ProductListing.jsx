@@ -1,16 +1,17 @@
 import styles from "./ProductListing.module.css";
 import ProductCard from "./ProductCard";
 import EmptyState from "../../Components/UI/EmptyState.jsx";
-
+import ErrorState from "../../Components/UI/ErrorState.jsx";
 function ProductListing({
   productData,
   currentProducts,
   isLoading,
   isError,
-  error,
 }) {
   if (isLoading) return <p>Loading products....</p>;
-  if (isError) return <p>{error.message}</p>;
+  if (isError) {
+    return <ErrorState />;
+  }
   if (productData.length === 0) {
     return <EmptyState />;
   }
