@@ -1,12 +1,12 @@
 import styles from "./FilterSidebar.module.css";
 
-function FilterSidebar({ data }) {
+function FilterSidebar({ sidebar }) {
   return (
     <aside className={styles.sidebar}>
       <section className={styles.filterSection}>
         <h4>Popluar Shopping Ideas</h4>
         <ul>
-          {data.shoppingIdeas.map((idea) => (
+          {sidebar.shoppingIdeas.map((idea) => (
             <li key={idea}>{idea}</li>
           ))}
         </ul>
@@ -33,7 +33,7 @@ function FilterSidebar({ data }) {
       <section className={styles.filterSection}>
         <h4>Brands</h4>
         <ul>
-          {data.brands.map((brand) => (
+          {sidebar.brands.map((brand) => (
             <li key={brand}>
               <input type="checkbox" />
               {brand}
