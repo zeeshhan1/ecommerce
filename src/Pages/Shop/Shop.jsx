@@ -17,17 +17,23 @@ function ShopRoute() {
 
 function Shop() {
   const { categorySlug } = useParams();
-  const data = sidebarData[categorySlug];
+  const isValidCategory = categorySlug in API_CATEGORY_MAP;
   const { data: products = [], isLoading, isError, error } = useProducts();
   const [sortBy, setSortBy] = useState("featured");
   const [currentPage, setCurrentPage] = useState(1);
+  
+  // category slug validity with api category map
+  if (!isValidCategory) {
+    return <h2>Category Not found</h2>;
+  }
+
+  const data = sidebarData[categorySlug];
 
   const apiCategories = API_CATEGORY_MAP[categorySlug] || [];
 
   const productData = products.filter((product) =>
     apiCategories.includes(product.category),
   );
-
   // sorting logic
   const sortProducts = (products, sortBy) => {
     switch (sortBy) {
@@ -61,7 +67,6 @@ function Shop() {
   const endIndex = startIndex + productsPerPage;
 
   const currentProducts = sortedProducts.slice(startIndex, endIndex);
-  console.log("First product:", currentProducts[0]);
   return (
     <div className={styles.ShopPage}>
       <ShopToolBar sortBy={sortBy} setSortBy={handleSortChange} />
