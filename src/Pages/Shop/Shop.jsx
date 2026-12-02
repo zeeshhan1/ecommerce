@@ -21,7 +21,7 @@ function Shop() {
   const { data: products = [], isLoading, isError, error } = useProducts();
   const [sortBy, setSortBy] = useState("featured");
   const [currentPage, setCurrentPage] = useState(1);
-  
+
   // category slug validity with api category map
   if (!isValidCategory) {
     return <h2>Category Not found</h2>;
@@ -85,6 +85,7 @@ function Shop() {
             isLoading={isLoading}
             isError={isError}
             error={error}
+            productData={productData}
           />
         </div>
       </div>
