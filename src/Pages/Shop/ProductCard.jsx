@@ -33,7 +33,7 @@ function ProductCard({ product }) {
                 <Star key={star} filled={star <= product.rating} />
               ))}
             </div>
-            <span className={styles.reviwCount}>
+            <span className={styles.reviewCount}>
               ({product.reviews?.length || 0})
             </span>
           </div>
