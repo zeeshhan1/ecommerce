@@ -9,7 +9,7 @@ function FeaturedProducts() {
   const [canScrollRight, setCanScrollRight] = useState(false);
 
   const carouselRef = useRef(null);
-  const { data: products, isLoading, isError } = useProducts();
+  const { data, isLoading, isError } = useProducts();
 
   const updateScrollState = useCallback(() => {
     const el = carouselRef.current;
@@ -32,9 +32,8 @@ function FeaturedProducts() {
       el.removeEventListener("scroll", updateScrollState);
       window.removeEventListener("resize", updateScrollState);
     };
-  }, [updateScrollState, products]);
-
-  const featuredProducts = (products ?? []).slice(0, 8);
+  }, [updateScrollState, data?.products]);
+  const featuredProducts = (data?.products ?? []).slice(0, 8);
 
   if (isLoading) return <p>Loading products...</p>;
   if (isError) return <p>Failed to load products.</p>;
