@@ -8,7 +8,7 @@ import { useState } from "react";
 import Pagination from "../../Components/UI/Pagination.jsx";
 import { useProducts } from "../../hooks/useProduct.js";
 import API_CATEGORY_MAP from "../../data/apiCategoryMap.js";
-
+import { products as mockProducts } from "../../data/products.js";
 function ShopRoute() {
   const { categorySlug } = useParams();
 
@@ -26,14 +26,23 @@ function Shop() {
   if (!isValidCategory) {
     return <h2>Category Not found</h2>;
   }
-  const products = data?.products ?? [];
-
+  const apiProducts = data ?? [];
+  const allProducts = [...mockProducts, ...apiProducts];
   const sidebar = sidebarData[categorySlug];
 
   const apiCategories = API_CATEGORY_MAP[categorySlug] || [];
 
-  const productData = products.filter((product) =>
-    apiCategories.includes(product.category),
+  const mockCategoryMap = {
+    "sports-fitness": "Sports-Fitness",
+    "books-stationery": "Books-Stationery",
+  };
+
+  const mockCategory = mockCategoryMap[categorySlug];
+
+  const productData = allProducts.filter(
+    (product) =>
+      apiCategories.includes(product.category) ||
+      product.category === mockCategory,
   );
   // sorting logic
   const sortProducts = (products, sortBy) => {
