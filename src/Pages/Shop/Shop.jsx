@@ -28,22 +28,19 @@ function Shop() {
   }
   const apiProducts = data ?? [];
   const allProducts = [...mockProducts, ...apiProducts];
-  const sidebar = sidebarData[categorySlug];
-
-  const apiCategories = API_CATEGORY_MAP[categorySlug] || [];
-
   const mockCategoryMap = {
     "sports-fitness": "Sports-Fitness",
     "books-stationery": "Books-Stationery",
   };
-
   const mockCategory = mockCategoryMap[categorySlug];
-
+  const apiCategories = API_CATEGORY_MAP[categorySlug] || [];
   const productData = allProducts.filter(
     (product) =>
       apiCategories.includes(product.category) ||
       product.category === mockCategory,
   );
+  const sidebar = sidebarData[categorySlug];
+
   // sorting logic
   const sortProducts = (products, sortBy) => {
     switch (sortBy) {

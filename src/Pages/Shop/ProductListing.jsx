@@ -2,13 +2,10 @@ import styles from "./ProductListing.module.css";
 import ProductCard from "./ProductCard";
 import EmptyState from "../../Components/UI/EmptyState.jsx";
 import ErrorState from "../../Components/UI/ErrorState.jsx";
-function ProductListing({
-  productData,
-  currentProducts,
-  isLoading,
-  isError,
-}) {
-  if (isLoading) return <p>Loading products....</p>;
+import ProductGridSkeleton from "../../Components/UI/Skeletons/ProductGridSkeleton.jsx";
+
+function ProductListing({ productData, currentProducts, isLoading, isError }) {
+  if (isLoading) return <ProductGridSkeleton />;
   if (isError) {
     return <ErrorState />;
   }

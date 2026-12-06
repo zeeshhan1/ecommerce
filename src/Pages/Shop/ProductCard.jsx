@@ -4,7 +4,7 @@ import PriceTag from "../../Components/UI/PriceTag.jsx";
 
 function ProductCard({ product }) {
   return (
-    <article className={styles.productCard}>
+    <div className={styles.productCard}>
       <div className={styles.productImageContainer}>
         <img
           src={product.thumbnail}
@@ -44,10 +44,11 @@ function ProductCard({ product }) {
           />
           <p>{product.availabilityStatus}</p>
         </div>
-
-        <button className={styles.addToCartButton}>Add to Cart</button>
+        <div className={styles.ctaBtnLayout}>
+          <button className={styles.addToCartButton}>Add to Cart</button>
+        </div>
       </div>
-    </article>
+    </div>
   );
 }
 

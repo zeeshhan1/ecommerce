@@ -5,5 +5,6 @@
 .productGrid {
   margin-top: 5px;
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
