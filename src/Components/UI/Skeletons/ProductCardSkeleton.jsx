@@ -19,11 +19,6 @@ function ProductCardSkeleton() {
         </div>
         <div className={styles.priceContainer}>
           <Skeleton className={styles.priceTag} width="75%" height="22px" />
-          {/* <Skeleton
-            className={styles.availabilityStatus}
-            width="25%"
-            height="14px"
-          /> */}
         </div>
 
         <div className={styles.ctaBtnLayout}>
