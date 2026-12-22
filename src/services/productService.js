@@ -1,12 +1,23 @@
-const BASE_URL = "https://dummyjson.com";
+import { NetworkError, HttpError } from "../errors/AppError.js";
 import normalizeProduct from "../utils/normalizationProduct.js";
 
-export async function getProducts() {
-  const response = await fetch(`${BASE_URL}/products?limit=194`);
+const BASE_URL = "https://dumyjson.com";
 
-  if (!response.ok) {
-    throw new Error("failed to fetch products.");
+export async function getProducts() {
+  try {
+    const response = await fetch(`${BASE_URL}/products?limit=194`);
+    if (!response.ok) {
+      throw new HttpError("failed to fetch products.", response.status);
+    }
+    const data = await response.json();
+    return data.products.map(normalizeProduct);
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new NetworkError("Unable to connect to the server.", {
+        cause: error,
+      });
+    }
+
+    throw error;
   }
-  const data = await response.json();
-  return data.products.map(normalizeProduct);
 }

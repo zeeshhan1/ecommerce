@@ -9,3 +9,9 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
+.errorStateContainer {
+  min-height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  }

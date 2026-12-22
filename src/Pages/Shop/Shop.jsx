@@ -18,7 +18,7 @@ function ShopRoute() {
 function Shop() {
   const { categorySlug } = useParams();
   const isValidCategory = categorySlug in API_CATEGORY_MAP;
-  const { data, isLoading, isError } = useProducts();
+  const { data, isLoading, isError, error, refetch } = useProducts();
   const [sortBy, setSortBy] = useState("featured");
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -91,7 +91,9 @@ function Shop() {
             currentProducts={currentProducts}
             isLoading={isLoading}
             isError={isError}
+            error={error}
             productData={productData}
+            onRetry={refetch}
           />
         </div>
       </div>
