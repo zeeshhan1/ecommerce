@@ -14,24 +14,32 @@ function ProductListing({
   onRetry,
 }) {
   let errorMessage;
+  let errorTitle;
 
   if (error instanceof NetworkError) {
+    errorTitle = "Connection error";
     errorMessage =
       "Unable to connect to the server. Please check your connection and try again";
   } else if (error instanceof HttpError) {
     if (error.status >= 500) {
-      errorMessage = "Server error. please try again later.";
+      errorTitle = "Server Error";
+      errorMessage =
+        "We're having trouble loading products. Please try again later";
     } else if (error.status === 404) {
-      errorMessage = "Products not found.";
+      errorTitle = "Products not found";
+      errorMessage = "The requested product resource could not be found";
     } else {
-      errorMessage = "unable to load products.";
+      errorTitle = "unable to load products";
+      errorMessage = "we couldn't load products. Please try again later.";
     }
   } else {
     errorMessage = "something went wrong. Please try again.";
   }
   const canRetry =
     error instanceof NetworkError ||
-    (error instanceof HttpError && error.status >= 500);
+    (error instanceof HttpError && error.status >= 500) ||
+    !(error instanceof HttpError);
+
   return (
     <div className={styles.ProductListing}>
       {isLoading ? (
@@ -39,6 +47,7 @@ function ProductListing({
       ) : isError ? (
         <div className={styles.errorStateContainer}>
           <ErrorState
+            title={errorTitle}
             onRetry={onRetry}
             message={errorMessage}
             canRetry={canRetry}

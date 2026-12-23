@@ -1,7 +1,7 @@
 import { NetworkError, HttpError } from "../errors/AppError.js";
 import normalizeProduct from "../utils/normalizationProduct.js";
 
-const BASE_URL = "https://dumyjson.com";
+const BASE_URL = "https://dummyjson.com";
 
 export async function getProducts() {
   try {
