@@ -22,7 +22,7 @@ function FilterSidebar({ sidebar }) {
       </section>
 
       <section className={styles.filterSection}>
-        <h4>Customer Review</h4>
+        <h4>Customer Review</h4>yeah 
         {[4].map((rating) => (
           <label key={rating}>
             <span>{"★".repeat(rating) + "☆".repeat(5 - rating)}</span> & Up
