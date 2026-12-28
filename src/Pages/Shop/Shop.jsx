@@ -3,12 +3,13 @@ import styles from "./Shop.module.css";
 import FilterSidebar from "./FilterSidebar.jsx";
 import ShopToolBar from "./ShopToolBar.jsx";
 import ProductListing from "./ProductListing.jsx";
-import sidebarData from "../../data/sidebar.js";
 import { useState } from "react";
 import Pagination from "../../Components/UI/Pagination.jsx";
 import { useProducts } from "../../hooks/useProduct.js";
 import API_CATEGORY_MAP from "../../data/apiCategoryMap.js";
 import { products as mockProducts } from "../../data/products.js";
+import { filterConfig } from "../../data/filterConfig.js";
+
 function ShopRoute() {
   const { categorySlug } = useParams();
 
@@ -21,7 +22,13 @@ function Shop() {
   const { data, isLoading, isError, error, refetch } = useProducts();
   const [sortBy, setSortBy] = useState("featured");
   const [currentPage, setCurrentPage] = useState(1);
-
+  const [selectedFilters, setSelectedFilters] = useState({
+    price: { min: "", max: "" },
+    brand: [],
+    rating: [],
+    discount: [],
+    availability: [],
+  });
   // category slug validity with api category map
   if (!isValidCategory) {
     return <h2>Category Not found</h2>;
@@ -39,7 +46,15 @@ function Shop() {
       apiCategories.includes(product.category) ||
       product.category === mockCategory,
   );
-  const sidebar = sidebarData[categorySlug];
+  const brands = productData.map((product) => product.brand);
+  
+  const handleFilterChange = (filterId, newValue) => {
+    setSelectedFilters((prevFilters) => ({
+      ...prevFilters,
+      [filterId]: newValue,
+    }));
+    setCurrentPage(1);
+  };
 
   // sorting logic
   const sortProducts = (products, sortBy) => {
@@ -74,12 +89,17 @@ function Shop() {
   const endIndex = startIndex + productsPerPage;
 
   const currentProducts = sortedProducts.slice(startIndex, endIndex);
+
   return (
     <div className={styles.ShopPage}>
       <ShopToolBar sortBy={sortBy} setSortBy={handleSortChange} />
 
       <div className={styles.shopContent}>
-        <FilterSidebar sidebar={sidebar} />
+        <FilterSidebar
+          filters={filterConfig}
+          selectedFilters={selectedFilters}
+          onFilterChange={handleFilterChange}
+        />
 
         <div className={styles.ProductArea}>
           <h3>Results</h3>
