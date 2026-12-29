@@ -47,6 +47,11 @@ function Shop() {
       apiCategories.includes(product.category) ||
       product.category === mockCategory,
   );
+
+  const prices = productData.map((product) => product.price);
+  const minPrice = prices.length ? Math.min(...prices) : 0;
+  const maxPrice = prices.length ? Math.max(...prices) : 0;
+
   // extracting brands from products
   const brands = [
     ...new Set(productData.map((product) => product.brand).filter(Boolean)),
@@ -58,11 +63,21 @@ function Shop() {
     value: brand,
   }));
 
+  // Go through each filter configuration, find the brand filter, copy its existing properties, and assign the dynamically generated brand options to it.
   const resolvedFilters = filterConfig.map((filter) => {
     if (filter.id === "brand") {
       return {
+        // copy the existing filter properties
         ...filter,
         options: brandOptions,
+      };
+    }
+
+    if (filter.id === "price") {
+      return {
+        ...filter,
+        min: minPrice,
+        max: maxPrice,
       };
     }
 
@@ -76,12 +91,19 @@ function Shop() {
     setCurrentPage(1);
   };
 
+  /* `filteredProducts` creates a new list containing only the products 
+      that satisfy the user's selected brand and price limits.*/
   const filteredProducts = productData.filter((product) => {
-    if (selectedFilters.brand.length === 0) {
-      return true;
-    }
+    const matchBrand =
+      selectedFilters.brand.length === 0 ||
+      selectedFilters.brand.includes(product.brand);
 
-    return selectedFilters.brand.includes(product.brand);
+    const { min, max } = selectedFilters.price;
+
+    const matchesMinPrice = min === "" || product.price >= Number(min);
+    const matchesMaxPrice = max === "" || product.price <= Number(max);
+
+    return matchBrand && matchesMinPrice && matchesMaxPrice;
   });
 
   // sorting logic
