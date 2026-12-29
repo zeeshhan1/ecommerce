@@ -10,6 +10,14 @@ import API_CATEGORY_MAP from "../../data/apiCategoryMap.js";
 import { products as mockProducts } from "../../data/products.js";
 import { filterConfig } from "../../data/filterConfig.js";
 
+const initialFilters = {
+  price: { min: "", max: "" },
+  brand: [],
+  rating: [],
+  discount: [],
+  availability: [],
+};
+
 function ShopRoute() {
   const { categorySlug } = useParams();
 
@@ -22,13 +30,13 @@ function Shop() {
   const { data, isLoading, isError, error, refetch } = useProducts();
   const [sortBy, setSortBy] = useState("featured");
   const [currentPage, setCurrentPage] = useState(1);
-  const [selectedFilters, setSelectedFilters] = useState({
-    price: { min: "", max: "" },
-    brand: [],
-    rating: [],
-    discount: [],
-    availability: [],
-  });
+  const [selectedFilters, setSelectedFilters] = useState(initialFilters);
+
+  const handleClearAllFilters = () => {
+    setSelectedFilters(initialFilters);
+    setCurrentPage(1);
+  };
+
   // category slug validity with api category map
   if (!isValidCategory) {
     return <h2>Category Not found</h2>;
@@ -149,6 +157,7 @@ function Shop() {
           filters={resolvedFilters}
           selectedFilters={selectedFilters}
           onFilterChange={handleFilterChange}
+          onClearAll={handleClearAllFilters}
         />
 
         <div className={styles.ProductArea}>
