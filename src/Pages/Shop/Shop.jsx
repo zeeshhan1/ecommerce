@@ -39,6 +39,7 @@ function Shop() {
     "sports-fitness": "Sports-Fitness",
     "books-stationery": "Books-Stationery",
   };
+
   const mockCategory = mockCategoryMap[categorySlug];
   const apiCategories = API_CATEGORY_MAP[categorySlug] || [];
   const productData = allProducts.filter(
@@ -46,8 +47,27 @@ function Shop() {
       apiCategories.includes(product.category) ||
       product.category === mockCategory,
   );
-  const brands = productData.map((product) => product.brand);
-  
+  // extracting brands from products 
+  const brands = [
+    ...new Set(productData.map((product) => product.brand).filter(Boolean)),
+  ].sort();
+
+  // formatting brand options
+  const brandOptions = brands.map((brand) => ({
+    label: brand,
+    value: brand,
+  }));
+
+  const resolvedFilters = filterConfig.map((filter) => {
+    if (filter.id === "brand") {
+      return {
+        ...filter,
+        options: brandOptions,
+      };
+    }
+
+    return filter;
+  });
   const handleFilterChange = (filterId, newValue) => {
     setSelectedFilters((prevFilters) => ({
       ...prevFilters,
@@ -96,7 +116,7 @@ function Shop() {
 
       <div className={styles.shopContent}>
         <FilterSidebar
-          filters={filterConfig}
+          filters={resolvedFilters}
           selectedFilters={selectedFilters}
           onFilterChange={handleFilterChange}
         />
