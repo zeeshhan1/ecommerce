@@ -47,7 +47,7 @@ function Shop() {
       apiCategories.includes(product.category) ||
       product.category === mockCategory,
   );
-  // extracting brands from products 
+  // extracting brands from products
   const brands = [
     ...new Set(productData.map((product) => product.brand).filter(Boolean)),
   ].sort();
@@ -76,6 +76,14 @@ function Shop() {
     setCurrentPage(1);
   };
 
+  const filteredProducts = productData.filter((product) => {
+    if (selectedFilters.brand.length === 0) {
+      return true;
+    }
+
+    return selectedFilters.brand.includes(product.brand);
+  });
+
   // sorting logic
   const sortProducts = (products, sortBy) => {
     switch (sortBy) {
@@ -94,7 +102,7 @@ function Shop() {
     }
   };
 
-  const sortedProducts = sortProducts(productData, sortBy);
+  const sortedProducts = sortProducts(filteredProducts, sortBy);
 
   const handleSortChange = (value) => {
     setSortBy(value);
