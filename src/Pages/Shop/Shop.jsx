@@ -9,6 +9,7 @@ import { useProducts } from "../../hooks/useProduct.js";
 import API_CATEGORY_MAP from "../../data/apiCategoryMap.js";
 import { products as mockProducts } from "../../data/products.js";
 import { filterConfig } from "../../data/filterConfig.js";
+import { filterProducts } from "../../utils/filterProducts.js";
 
 const initialFilters = {
   price: { min: "", max: "" },
@@ -99,39 +100,11 @@ function Shop() {
     setCurrentPage(1);
   };
 
-  /* `filteredProducts` creates a new list containing only the products 
-      that satisfy the user's selected brand and price limits.*/
-  const filteredProducts = productData.filter((product) => {
-    const matchBrand =
-      selectedFilters.brand.length === 0 ||
-      selectedFilters.brand.includes(product.brand);
-
-    const { min, max } = selectedFilters.price;
-
-    const matchesMinPrice = min === "" || product.price >= Number(min);
-    const matchesMaxPrice = max === "" || product.price <= Number(max);
-
-    const matchesRating =
-      selectedFilters.rating.length === 0 ||
-      product.rating >= Number(selectedFilters.rating[0]);
-
-    const matchesDiscount =
-      selectedFilters.discount.length === 0 ||
-      product.discountPercentage >= Number(selectedFilters.discount[0]);
-
-    const matchesAvailability =
-      selectedFilters.availability.length === 0 ||
-      selectedFilters.availability.includes(product.availabilityStatus);
-
-    return (
-      matchBrand &&
-      matchesMinPrice &&
-      matchesMaxPrice &&
-      matchesRating &&
-      matchesDiscount &&
-      matchesAvailability
-    );
-  });
+  const filteredProducts = filterProducts(
+    productData,
+    resolvedFilters,
+    selectedFilters,
+  );
 
   // sorting logic
   const sortProducts = (products, sortBy) => {
