@@ -115,7 +115,17 @@ function Shop() {
       selectedFilters.rating.length === 0 ||
       product.rating >= Number(selectedFilters.rating[0]);
 
-    return matchBrand && matchesMinPrice && matchesMaxPrice && matchesRating;
+    const matchesDiscount =
+      selectedFilters.discount.length === 0 ||
+      product.discountPercentage >= Number(selectedFilters.discount[0]);
+
+    return (
+      matchBrand &&
+      matchesMinPrice &&
+      matchesMaxPrice &&
+      matchesRating &&
+      matchesDiscount
+    );
   });
 
   // sorting logic
