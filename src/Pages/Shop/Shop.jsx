@@ -119,12 +119,17 @@ function Shop() {
       selectedFilters.discount.length === 0 ||
       product.discountPercentage >= Number(selectedFilters.discount[0]);
 
+    const matchesAvailability =
+      selectedFilters.availability.length === 0 ||
+      selectedFilters.availability.includes(product.availabilityStatus);
+
     return (
       matchBrand &&
       matchesMinPrice &&
       matchesMaxPrice &&
       matchesRating &&
-      matchesDiscount
+      matchesDiscount &&
+      matchesAvailability
     );
   });
 
