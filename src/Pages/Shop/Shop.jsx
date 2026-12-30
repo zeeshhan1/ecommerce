@@ -111,7 +111,11 @@ function Shop() {
     const matchesMinPrice = min === "" || product.price >= Number(min);
     const matchesMaxPrice = max === "" || product.price <= Number(max);
 
-    return matchBrand && matchesMinPrice && matchesMaxPrice;
+    const matchesRating =
+      selectedFilters.rating.length === 0 ||
+      product.rating >= Number(selectedFilters.rating[0]);
+
+    return matchBrand && matchesMinPrice && matchesMaxPrice && matchesRating;
   });
 
   // sorting logic
